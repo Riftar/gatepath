@@ -1,0 +1,22 @@
+[
+  {
+    "seed": 42,
+    "rooms": 5,
+    "difficulty": "easy"
+  },
+  {
+    "seed": 42,
+    "rooms": 5,
+    "difficulty": "hard"
+  },
+  {
+    "seed": 3,
+    "rooms": 3,
+    "difficulty": "easy"
+  },
+  {
+    "seed": 27,
+    "rooms": 8,
+    "difficulty": "hard"
+  }
+]

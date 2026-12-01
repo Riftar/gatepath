@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Generate and play offline switch and gate puzzles.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a22">
+  <title>Gatepath</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/sprites.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="container topbar"><span class="brand-mark" aria-hidden="true"></span><span class="brand">Gatepath</span><button type="button" id="export" disabled>Export level</button></div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Switch &amp; gate puzzles</h1>
+      <p>Activate each switch to open its gate, then reach the exit.</p>
+    </section>
+    <form id="settings" aria-label="Puzzle settings">
+      <div class="field"><label for="seed">Seed</label><input type="number" id="seed" name="seed" value="42" step="1" min="-9007199254740991" max="9007199254740991" required></div>
+      <div class="field"><label for="rooms">Rooms</label><select id="rooms" name="rooms"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <fieldset class="difficulty">
+        <legend>Difficulty</legend>
+        <div class="options">
+          <label><input type="radio" name="difficulty" value="easy" checked><span>Easy</span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="primary" id="generate">Generate level</button>
+    </form>
+    <section class="playfield" aria-labelledby="board-title">
+      <header class="panel-head">
+        <div><h2 id="board-title">Puzzle board</h2><p id="board-id">Loading puzzle…</p></div>
+        <button type="button" id="restart" disabled>Restart</button>
+      </header>
+      <p id="board-error" class="notice" role="alert" hidden></p>
+      <div id="board-scroll" class="board-scroll">
+        <div id="board" class="board" role="img" aria-label="Puzzle board loading" tabindex="0"></div>
+      </div>
+      <ul class="legend" aria-label="Map symbols">
+        <li><span class="symbol player" data-sprite="player-east" aria-hidden="true"></span> Player</li>
+        <li><span class="symbol switch" data-sprite="switch" aria-hidden="true"><span>A</span></span> Switch</li>
+        <li><span class="symbol gate" data-sprite="gate" aria-hidden="true"><span>1</span></span> Locked gate</li>
+        <li><span class="symbol opened" data-sprite="opened" aria-hidden="true"></span> Open gate</li>
+        <li><span class="symbol exit" data-sprite="exit" aria-hidden="true"></span> Exit</li>
+      </ul>
+    </section>
+    <div class="below">
+      <section class="panel movement" aria-labelledby="movement-title">
+        <div><h2 id="movement-title">Movement</h2><p>Use WASD, arrow keys, or the buttons.</p></div>
+        <div class="dpad" aria-label="Direction controls">
+          <button type="button" data-move="w" aria-label="Move up" disabled></button>
+          <button type="button" data-move="a" aria-label="Move left" disabled></button>
+          <button type="button" data-move="s" aria-label="Move down" disabled></button>
+          <button type="button" data-move="d" aria-label="Move right" disabled></button>
+        </div>
+      </section>
+      <section class="panel progress" aria-labelledby="progress-title">
+        <header class="progress-head"><h2 id="progress-title">Run progress</h2><button type="button" id="show-solution" aria-expanded="false" aria-controls="solution" disabled>Show solution</button></header>
+        <dl class="stats">
+          <div><dt>Moves</dt><dd id="moves">…</dd></div>
+          <div><dt>Shortest route</dt><dd id="shortest">…</dd></div>
+          <div><dt>Gates open</dt><dd id="gate-count">…</dd></div>
+        </dl>
+        <p id="run-status" class="run-status" role="status" aria-live="polite" hidden></p>
+        <div id="solution" class="solution" hidden><p>Shortest route from the start. Use the moves in order.</p><code id="route"></code></div>
+      </section>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to play in the browser, or run the Gatepath CLI.</p></noscript>
+  </main>
+</body>
+</html>

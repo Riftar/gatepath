@@ -1,0 +1,34 @@
+/* Hallmark · shape: app screen · theme: custom · idea: night puzzle console · screen: board and run controls · v2.0.0 */
+/* The actual board is the focal point. Amber marks decisions and gates, aqua marks the player. */
+:root {
+  color-scheme: dark;
+  --paper: #111a22;
+  --top: #151f29;
+  --surface: #1a2732;
+  --field: #15212c;
+  --hover: #263746;
+  --ink: #ecf1f5;
+  --muted: #a8b9c6;
+  --line: #354654;
+  --edge: #556e81;
+  --board: #101821;
+  --wall: #111c26;
+  --wall-edge: #17232e;
+  --floor: #2f4554;
+  --floor-edge: #3b5464;
+  --accent: #f5bb70;
+  --accent-hover: #ffd09a;
+  --accent-ink: #291b13;
+  --focus: #8eeddb;
+  --player: #82ead7;
+  --player-edge: #173a3b;
+  --switch: #efd28d;
+  --gate: #f5bb70;
+  --open: #83cab5;
+  --exit: #ddd0ff;
+  --danger: #ffc2af;
+  --notice: #3a2927;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+  --radius: 12px;
+}
